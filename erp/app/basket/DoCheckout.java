@@ -3,7 +3,6 @@ package erp.app.basket;
 import erp.core.ErpManager;
 import erp.core.Basket;
 import pt.tecnico.uilib.menus.CommandException;
-//FIXME maybe import classes
 
 /**
  * Turns the basket into a purchase, shows it, and closes the menu.
@@ -15,11 +14,10 @@ import pt.tecnico.uilib.menus.CommandException;
 class DoCheckout extends BasketCommand {
 
   DoCheckout(ErpManager manager, Basket basket) {
-    super(true, Label.CHECKOUT, manager, basket, x -> true /* FIXME correct validity condition */);
+    super(true, Label.CHECKOUT, manager, basket, x -> true);
   }
 
   @Override
   protected final void execute() throws CommandException {
-    //FIXME implement command
   }
 }

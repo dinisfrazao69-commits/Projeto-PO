@@ -18,7 +18,7 @@ public class Basket implements Serializable {
 
   private Client _client;
   private Company _company;
-  private Map<Integer, Basket> _baskets;
+  
 
   public Basket(Client client, Company company){
     this._client = client;

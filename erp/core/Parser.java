@@ -1,14 +1,9 @@
 package erp.core;
 
 import java.io.IOException;
-import java.io.StreamTokenizer;
 import java.io.FileReader;
 import java.io.BufferedReader;
-import java.io.Reader;
 
-import java.util.Collection;
-import java.util.ArrayList;
-import java.util.List;
 
 import erp.core.exception.UnrecognizedEntryException;
 import erp.core.exception.ClientRegistrationException;

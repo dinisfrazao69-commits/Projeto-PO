@@ -29,6 +29,9 @@ class Erp implements Serializable {
 
 
 
+  /**
+   * @return all clients, sorted by name and then by email (case-insensitive).
+   */
   List <Client> listClients() {
     List<Client> clients = new ArrayList<>(_clients.values());
 
@@ -38,6 +41,13 @@ class Erp implements Serializable {
   }
 
   
+  /**
+   * Registers a new client.
+   *
+   * @param name the client's name
+   * @param email the client's email, which is also its unique identifier
+   * @throws ClientRegistrationException if the name or email is blank, or the email already exists
+   */
   void registerClient(String name, String email) throws ClientRegistrationException {
     if (name.isBlank() || email.isBlank() || _clients.containsKey(email)) {
       throw new ClientRegistrationException(name, email);
@@ -48,6 +58,11 @@ class Erp implements Serializable {
   }
 
 
+  /**
+   * @param email the client's identifier
+   * @return the client with the given email
+   * @throws UnknownClientException if no client has that email
+   */
   Client searchClient(String email) throws UnknownClientException {
     if (!_clients.containsKey(email)) {
       throw new UnknownClientException(email);
@@ -57,6 +72,11 @@ class Erp implements Serializable {
 
 
 
+  /**
+   * @param id the product's identifier
+   * @return the product with the given id
+   * @throws UnknownProductException if no product has that id
+   */
   Product searchProduct(int id) throws UnknownProductException{
     if(!_products.containsKey(id)){
       throw new UnknownProductException(id);
@@ -64,6 +84,9 @@ class Erp implements Serializable {
     return _products.get(id);
   }
 
+  /**
+   * @return all products, ordered by identifier.
+   */
   List <Product> listProducts() {
     List<Product> products = new ArrayList<>();
 
@@ -73,6 +96,17 @@ class Erp implements Serializable {
     return products;
   }
 
+  /**
+   * Registers a new national product.
+   *
+   * @param name the product's name
+   * @param basePrice the base price (must be positive)
+   * @param category the name of a {@link ProductCategory}
+   * @param baseDeliveryTime the base delivery time, in days
+   * @return the identifier given to the new product
+   * @throws ProductRegistrationException if the name is blank, the price is not positive
+   *         or the category does not exist
+   */
   int registerNationalProduct(String name, int basePrice, String category, int baseDeliveryTime)
       throws ProductRegistrationException {
         if (name.isBlank() || basePrice <= 0) {
@@ -92,6 +126,19 @@ class Erp implements Serializable {
         return this._productsId++;
       }
 
+  /**
+   * Registers a new imported product.
+   *
+   * @param name the product's name
+   * @param basePrice the base price (must be positive)
+   * @param category the name of a {@link ProductCategory}
+   * @param baseDeliveryTime the base delivery time, in days
+   * @param country the country of origin
+   * @param tax the import tax
+   * @return the identifier given to the new product
+   * @throws ProductRegistrationException if the name or country is blank, the price is not
+   *         positive or the category does not exist
+   */
   int registerImportedProduct(String name, int basePrice, String category, int baseDeliveryTime, String country, double tax)
       throws ProductRegistrationException {
         if (name.isBlank() || basePrice <= 0 || country.isBlank()) {
@@ -130,6 +177,13 @@ class Erp implements Serializable {
       
 
       
+  /**
+   * Searches products by an exact, case-insensitive match.
+   *
+   * @param criterio the search criterion: "NOME", "CATEGORIA" or "ORIGEM"
+   * @param objetivo the value to look for
+   * @return the matching products (may be empty)
+   */
   List<Product> searchProducts(String criterio, String objetivo){
     List<Product> procura = new ArrayList<>();
     for (Product p: _products.values()){
@@ -156,6 +210,13 @@ class Erp implements Serializable {
 
 
 
+  /**
+   * Registers a new company.
+   *
+   * @param name the company's name
+   * @return the identifier given to the new company
+   * @throws CompanyRegistrationException if the name is blank
+   */
   int registerCompany(String name) throws CompanyRegistrationException{
     if (name.isBlank()){
       throw new CompanyRegistrationException(name);
@@ -165,6 +226,11 @@ class Erp implements Serializable {
     return this._companiesId++;
   }
 
+  /**
+   * @param id the company's identifier
+   * @return the company with the given id
+   * @throws UnknownCompanyException if no company has that id
+   */
   Company searchCompany(int id) throws UnknownCompanyException{
     if(!_companies.containsKey(id)){
       throw new UnknownCompanyException(id);
@@ -172,6 +238,9 @@ class Erp implements Serializable {
     return _companies.get(id);
   }
 
+  /**
+   * @return all companies, ordered by identifier.
+   */
   List<Company> listCompanies(){
     List<Company> companies = new ArrayList<>();
 
@@ -183,6 +252,18 @@ class Erp implements Serializable {
 
 
 
+  /**
+   * Changes the inventory of a product in a company. If the company does not supply
+   * the product yet, a new supply is created (only if quantity and factor are positive).
+   *
+   * @param productId the product's identifier
+   * @param companyId the company's identifier
+   * @param quantity the number of units to add
+   * @param factor the company's price factor for this product
+   * @return true if the inventory was changed, false otherwise
+   * @throws UnknownCompanyException if the company does not exist
+   * @throws UnknownProductException if the product does not exist
+   */
   boolean changeProductInventory(int productId, int companyId, int quantity, double factor) throws UnknownCompanyException, UnknownProductException{
     Company c = searchCompany(companyId);
     Product p = searchProduct(productId);
@@ -200,6 +281,11 @@ class Erp implements Serializable {
     }
 
   
+  /**
+   * @param companyID the company's identifier
+   * @return the products the company has in stock
+   * @throws UnknownCompanyException if the company does not exist
+   */
   List<SuppliedProduct> listCompanyProducts(int companyID) throws UnknownCompanyException{
     Company company = searchCompany(companyID);
     return company.listProducts();
@@ -208,6 +294,15 @@ class Erp implements Serializable {
 
 
 
+  /**
+   * Returns the client's basket for a company, creating it if it does not exist yet.
+   *
+   * @param clientId the client's email
+   * @param companyId the company's identifier
+   * @return the basket of that client in that company
+   * @throws UnknownClientException if the client does not exist
+   * @throws UnknownCompanyException if the company does not exist
+   */
   Basket getBasket(String clientId, int companyId) throws UnknownClientException, UnknownCompanyException{
     Client client = searchClient(clientId);
     Company company = searchCompany(companyId);
@@ -218,6 +313,11 @@ class Erp implements Serializable {
     return _dateAtual;
   } 
 
+  /**
+   * Advances the current date.
+   *
+   * @param days number of days to advance
+   */
   void advanceDate(int days) {
     for (int i = 0; i < days; i++) {
       _dateAtual++;

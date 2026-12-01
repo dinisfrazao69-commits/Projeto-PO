@@ -195,7 +195,7 @@ public class ErpManager {
         _erp.importFile(filename);
         _modified = true;
       }
-    } catch (IOException | UnrecognizedEntryException /* FIXME maybe other exceptions */ e) {
+    } catch (IOException | UnrecognizedEntryException e) {
       throw new ImportFileException(filename, e);
     }
   }

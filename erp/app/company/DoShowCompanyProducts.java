@@ -5,7 +5,6 @@ import erp.core.ErpManager;
 import erp.core.exception.UnknownCompanyException;
 import pt.tecnico.uilib.menus.Command;
 import pt.tecnico.uilib.menus.CommandException;
-//FIXME maybe import classes
 
 /** 
  * Shows what a company supplies: product, units, price factor and selling price.
