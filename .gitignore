@@ -1,0 +1,6 @@
+*.class
+*.jar
+*.diff
+*.outhyp
+*.dat
+META-INF/
