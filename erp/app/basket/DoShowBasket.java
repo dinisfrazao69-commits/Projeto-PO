@@ -13,6 +13,7 @@ class DoShowBasket extends BasketCommand {
 
     @Override
     protected final void execute() throws CommandException {
+        _display.popup(_receiver.toString());
     }
 
 }

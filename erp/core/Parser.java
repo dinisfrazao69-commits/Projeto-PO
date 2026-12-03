@@ -108,8 +108,7 @@ class Parser {
   // RATE:modalidade:custo:dias
   private void parseRate(String[] components, String line) throws UnrecognizedEntryException {
     checkCorrectNumberOfFields(components, 4, line);
-    // TODO: quando existir a ShippingRate:
-    // _erp.registerShippingRate(components[1], Integer.valueOf(components[2]), Integer.valueOf(components[3]));
+    _erp.registerShippingRate(components[1], Integer.valueOf(components[2]), Integer.valueOf(components[3]));
   }
 
 }

@@ -26,6 +26,7 @@ class Erp implements Serializable {
   private Map<Integer, Company> _companies= new TreeMap<>();
   private Map<String, Client> _clients = new TreeMap<>(); 
   private Map<Integer, Product> _products = new TreeMap<>();
+  private Map<String, ShippingRate> _shippingRates = new TreeMap<>();
 
 
 
@@ -208,7 +209,24 @@ class Erp implements Serializable {
     return procura;
   }
 
+  void registerShippingRate(String modality, int cost, int shippingTime){
+    ShippingRate shippingRate = new ShippingRate(modality, cost, shippingTime);
+    this._shippingRates.put(modality, shippingRate);
+  }
 
+
+  List<String> listShippingRates(){
+    List<String> shippingRates = new ArrayList<>();
+    for (ShippingRate s: this._shippingRates.values()){
+      shippingRates.add(s.getModality());
+    }
+    return shippingRates;
+  }
+
+
+  ShippingRate getShippingRate(String modality){
+    return this._shippingRates.get(modality);
+  }
 
   /**
    * Registers a new company.
@@ -291,8 +309,6 @@ class Erp implements Serializable {
     return company.listProducts();
     
   }
-
-
 
   /**
    * Returns the client's basket for a company, creating it if it does not exist yet.

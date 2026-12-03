@@ -158,6 +158,10 @@ public class ErpManager {
     _modified = false;
   }
 
+  public List<String> shippingModalities() {
+    return _erp.listShippingRates();
+  }
+  
   /**
    * Loads the previously serialized application's state as set it as the current Erp
    * application.
