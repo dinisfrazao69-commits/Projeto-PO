@@ -3,6 +3,7 @@ package erp.core;
 import java.io.Serializable;
 import java.util.Map;
 import java.util.TreeMap;
+import java.util.List;
 
 
 
@@ -19,6 +20,8 @@ public class Client implements Serializable {
     private String _email;
     private double _totalSpent;
     private Map<Integer, Basket> _baskets;
+    private final StoredNotificationSender _storedNotifications = new StoredNotificationSender();
+    private NotificationSender _notificationSender = _storedNotifications;
 
 
     public Client(String name, String email){
@@ -26,6 +29,22 @@ public class Client implements Serializable {
         this._name = name;
         this._totalSpent = 0.0;
         this._baskets = new TreeMap<>();
+    }
+
+    void setNotificationSender(NotificationSender sender) {
+        this._notificationSender = sender;
+    }
+
+    void receiveNotification(String message) {
+        _notificationSender.send(message);
+    }
+
+    List<String> takeNotifications() {
+        return _storedNotifications.takeMessages();
+    }
+
+    void addToTotalSpent(double amount) {
+        this._totalSpent += amount;
     }
 
     public String getName(){

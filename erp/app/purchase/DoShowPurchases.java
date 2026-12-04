@@ -15,5 +15,6 @@ class DoShowPurchases extends Command<ErpManager> {
 
   @Override
   protected final void execute() {
+    _display.popup(_receiver.listPurchases());
   }
 }

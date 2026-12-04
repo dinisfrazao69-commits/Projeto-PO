@@ -23,17 +23,19 @@ class Erp implements Serializable {
   private int _companiesId = 1;
   private int _productsId = 1;
   private int _dateAtual = 1;
+  private int _nextPurchaseId = 1;
   private Map<Integer, Company> _companies= new TreeMap<>();
   private Map<String, Client> _clients = new TreeMap<>(); 
   private Map<Integer, Product> _products = new TreeMap<>();
   private Map<String, ShippingRate> _shippingRates = new TreeMap<>();
   private Map<String, ExtraService> _extraServices = new TreeMap<>();
   private Map<String, SplitStrategy> _splitStrategies = new TreeMap<>();
+  private Map<Integer, Purchase> _purchases = new TreeMap<>();
 
 
   Erp() {
     this._extraServices.put("EMBRULHO", new ExtraService("EMBRULHO", 2, 1));
-    this._extraServices.put("CARTAO_OFERTA", new ExtraService("CARTAO_OFERTA", 1, 0));
+    this._extraServices.put("CARTAO OFERTA", new ExtraService("CARTAO OFERTA", 1, 0));
     this._splitStrategies.put("UNICA", new SingleOrderStrategy());
     this._splitStrategies.put("PRAZO", new DeliveryTimeStrategy());
   }
@@ -320,6 +322,19 @@ class Erp implements Serializable {
     
   }
 
+  List<Client> listCompanyClients(int id) throws UnknownCompanyException {
+    Company company = searchCompany(id);
+    Map<String, Client> clients = new TreeMap<>();
+
+    for(Purchase purchase : _purchases.values()) {
+      if (purchase.getCompany().getId() == company.getId()) {
+        Client client = purchase.getClient();
+        clients.put(client.getEmail(), client);
+      }
+    }
+    return new ArrayList<>(clients.values());
+  }
+
   /**
    * Returns the client's basket for a company, creating it if it does not exist yet.
    *
@@ -335,6 +350,58 @@ class Erp implements Serializable {
     return client.getBasket(company);
   }
 
+  /**
+   * Validates the basket's stock and prepares a purchase for registration.
+   *
+   * @param basket the basket to turn into a purchase
+   * @return the prepared purchase with its orders
+   * @throws UnsuppliedProductException if the company no longer supplies a product in the basket
+   * @throws InsuficientUnitsException if the company has insufficient stock for a product in the basket
+   */
+  Purchase preparePurchase(Basket basket) throws UnsuppliedProductException, InsuficientUnitsException {
+    if (!basket.canCheckout()) {
+      throw new IllegalStateException();
+    }
+    basket.validateStock();
+
+    int id = _nextPurchaseId;
+    int date = getDateAtual();
+    List<Order> orders = basket.createOrders(date, id);
+
+    return new Purchase(id, date, basket.getClient(), basket.getCompany(), orders);
+  }
+
+  /**
+   * Finalizes a basket by recording a purchase, deducting stock, updating the client's total spending, and resetting the basket.
+   * If the stock validation fails, the basket and inventory remain unchanged.
+   *
+   * @param basket the basket to finalize
+   * @return the completed purchase
+   * @throws IllegalStateException if the basket is empty or has no shipping modality
+   * @throws UnsuppliedProductException if the company no longer supplies a product in the basket
+   * @throws InsuficientUnitsException if the company has insufficient stock for a product in the basket
+   */
+  Purchase checkout(Basket basket) throws UnsuppliedProductException, InsuficientUnitsException {
+    Purchase purchase = preparePurchase(basket);
+    double total = purchase.totalCost();
+
+    basket.deductStock();
+    basket.getClient().addToTotalSpent(total);
+    _purchases.put(purchase.getId(), purchase);
+    _nextPurchaseId++;
+    basket.resetAfterCheckout();
+
+    return purchase;
+  }
+
+  Purchase searchPurchase(int id) {
+    return _purchases.get(id);
+  }
+
+  List<Purchase> listPurchases() {
+    return new ArrayList<>(_purchases.values());
+  }
+
   int getDateAtual() {
     return _dateAtual;
   } 
@@ -347,6 +414,10 @@ class Erp implements Serializable {
   void advanceDate(int days) {
     for (int i = 0; i < days; i++) {
       _dateAtual++;
+
+      for (Purchase purchase : _purchases.values()) {
+        purchase.sendDeliveryNotifications(_dateAtual);
+      }
     }
   }
 

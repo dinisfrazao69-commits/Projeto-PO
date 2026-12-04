@@ -3,6 +3,10 @@ package erp.app.basket;
 import erp.core.ErpManager;
 import erp.core.Basket;
 import pt.tecnico.uilib.menus.CommandException;
+import erp.app.exception.NotEnoughInventoryException;
+import erp.core.Purchase;
+import erp.core.exception.InsuficientUnitsException;
+import erp.core.exception.UnsuppliedProductException;
 
 /**
  * Turns the basket into a purchase, shows it, and closes the menu.
@@ -14,10 +18,18 @@ import pt.tecnico.uilib.menus.CommandException;
 class DoCheckout extends BasketCommand {
 
   DoCheckout(ErpManager manager, Basket basket) {
-    super(true, Label.CHECKOUT, manager, basket, x -> true);
+    super(true, Label.CHECKOUT, manager, basket, Basket::canCheckout);
   }
 
   @Override
   protected final void execute() throws CommandException {
+    try {
+      Purchase purchase = _manager.checkout(_receiver);
+      _display.popup(purchase.toStringDetailed());
+    } catch (InsuficientUnitsException e) {
+      throw new NotEnoughInventoryException(e.getProductId());
+    } catch (UnsuppliedProductException e) {
+      throw new NotEnoughInventoryException(e.getProductId());
+    }
   }
 }

@@ -82,6 +82,52 @@ public class Basket implements Serializable {
     return item.update(quantity);
   }
 
+  void validateStock() throws UnsuppliedProductException, InsuficientUnitsException {
+    for (var entry : _items.entrySet()) {
+      int productId = entry.getKey();
+      BasketItem item = entry.getValue();
+      SuppliedProduct supplied = _company.getProduct(productId);
+
+      if (supplied == null) {
+        throw new UnsuppliedProductException(productId, _company.getId());
+      }
+
+      if (item.getQuantity() > supplied.getQuantity()) {
+        throw new InsuficientUnitsException(productId);
+      }
+    }
+  }
+
+  List<Order> createOrders(int purchaseDate, int purchaseId) {
+    List<OrderItem> orderItems = new ArrayList<>();
+    for (BasketItem item : _items.values()) {
+      orderItems.add(new OrderItem(item));
+    }
+
+    List<Order> orders = new ArrayList<>();
+    for (List<OrderItem> listProducts : _splitStrategy.split(orderItems)) {
+      orders.add(new Order(purchaseDate, purchaseId, listProducts, _shippingRate, _extraServices));
+    }
+    return orders;
+  }
+
+  void deductStock() {
+    for (int productId : _items.keySet()) {
+      BasketItem item = _items.get(productId);
+      int quantity = item.getQuantity();
+
+      SuppliedProduct supplied = _company.getProduct(productId);
+      supplied.update(-quantity, supplied.getFactor());
+    }
+  }
+
+  void resetAfterCheckout() {
+    _items.clear();
+    _shippingRate = null;
+    _extraServices.clear();
+    _splitStrategy = new SingleOrderStrategy();
+  }
+
   void setSplitStrategy(SplitStrategy strategy){
     this._splitStrategy = strategy;
   }
@@ -105,6 +151,10 @@ public class Basket implements Serializable {
       return false;
     }
     return true;
+  }
+
+  public boolean canCheckout() {
+    return !_items.isEmpty() && isThereModality();
   }
 
 

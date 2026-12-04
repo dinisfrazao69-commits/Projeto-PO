@@ -30,6 +30,16 @@ public class ErpManager {
     return _erp.searchClient(email);
   }
 
+  public List<String> takeClientNotifications(String email) throws UnknownClientException {
+    Client client = searchClient(email);
+    List<String> notifications = client.takeNotifications();
+
+    if (!notifications.isEmpty()) {
+      _modified = true;
+    }
+    return notifications;
+  }
+
   public int registerNationalProduct(String name, int basePrice, String category, int baseDeliveryTime) 
     throws ProductRegistrationException {
       int id = _erp.registerNationalProduct(name, basePrice, category, baseDeliveryTime);
@@ -95,6 +105,10 @@ public class ErpManager {
 
   public List<SuppliedProduct> listCompanyProducts(int companyID) throws UnknownCompanyException{
     return _erp.listCompanyProducts(companyID);
+  }
+
+  public List<Client> listCompanyClients(int id) throws UnknownCompanyException {
+    return _erp.listCompanyClients(id);
   }
 
   public int getDateAtual() {
@@ -192,6 +206,20 @@ public class ErpManager {
     int result = basket.changeProduct(productId, quantity);
     _modified = true;
     return result;
+  }
+
+  public Purchase checkout(Basket basket) throws UnsuppliedProductException, InsuficientUnitsException {
+    Purchase purchase = _erp.checkout(basket);
+    _modified = true;
+    return purchase;
+  }
+
+  public Purchase searchPurchase(int id) {
+    return _erp.searchPurchase(id);
+  }
+
+  public List<Purchase> listPurchases() {
+    return _erp.listPurchases();
   }
 
 
