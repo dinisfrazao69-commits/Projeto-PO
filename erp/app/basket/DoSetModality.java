@@ -14,10 +14,13 @@ import pt.tecnico.uilib.menus.CommandException;
 class DoSetModality extends BasketCommand {
 
   DoSetModality(ErpManager manager, Basket basket) {
-    super(Label.SET_MODALITY, manager, basket, x -> true);
+    super(Label.SET_MODALITY, manager, basket, x -> manager.shippingModalities().isEmpty() == false);
+    addOptionField("modality", Prompt.modality(), options(_manager.shippingModalities()));
   }
 
   @Override
   protected final void execute() throws CommandException {
+    String modalityName = optionField("modality");
+    _manager.setBasketShippingRate(_receiver, modalityName);
   }
 }

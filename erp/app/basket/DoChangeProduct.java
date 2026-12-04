@@ -28,7 +28,7 @@ class DoChangeProduct extends BasketCommand {
     int amount = integerField("amount");
 
     try{
-      int result =_receiver.changeProduct(productId, amount);
+      int result =_manager.changeBasketProduct(_receiver, productId, amount);
       if (result == 0){
         _display.popup(Message.productRemoved(productId));
       }

@@ -27,6 +27,16 @@ class Erp implements Serializable {
   private Map<String, Client> _clients = new TreeMap<>(); 
   private Map<Integer, Product> _products = new TreeMap<>();
   private Map<String, ShippingRate> _shippingRates = new TreeMap<>();
+  private Map<String, ExtraService> _extraServices = new TreeMap<>();
+  private Map<String, SplitStrategy> _splitStrategies = new TreeMap<>();
+
+
+  Erp() {
+    this._extraServices.put("EMBRULHO", new ExtraService("EMBRULHO", 2, 1));
+    this._extraServices.put("CARTAO_OFERTA", new ExtraService("CARTAO_OFERTA", 1, 0));
+    this._splitStrategies.put("UNICA", new SingleOrderStrategy());
+    this._splitStrategies.put("PRAZO", new DeliveryTimeStrategy());
+  }
 
 
 
@@ -339,6 +349,49 @@ class Erp implements Serializable {
       _dateAtual++;
     }
   }
+
+
+  List<String> listExtraServices(){
+    List<String> all = new ArrayList<>();
+    for (ExtraService e: this._extraServices.values()){
+      all.add(e.getName());
+    }
+    return all;
+  }
+
+
+  ExtraService searchExtraService(String name){
+    return this._extraServices.get(name);
+  }
+
+
+  List<String> listStrategy(){
+    List<String> all = new ArrayList<>();
+    for (SplitStrategy s: this._splitStrategies.values()){
+      all.add(s.getName());
+    }
+    return all;
+  }
+
+
+  SplitStrategy searchSplitStrategy(String name){
+    return this._splitStrategies.get(name);
+  }
+
+
+
+  void setBasketStrategy(Basket basket, String strategy){
+    basket.setSplitStrategy(searchSplitStrategy(strategy));
+  }
+
+  void setBasketShippingRate(Basket basket, String rate){
+    basket.setShippingRate(getShippingRate(rate));
+  }
+
+  void addBasketService(Basket basket,String service){
+    basket.addExtraService(searchExtraService(service));
+  }
+
 
 
   /**

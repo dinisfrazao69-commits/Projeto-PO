@@ -20,6 +20,9 @@ public class BasketItem implements Serializable {
     return this._quantity;
   }
 
+  public SuppliedProduct getProduct(){
+    return this._product;
+  }
   
   int update(int quantity){
     this._quantity += quantity;

@@ -3,6 +3,8 @@ package erp.core;
 import java.io.Serializable;
 import java.util.Map;
 import java.util.TreeMap;
+import java.util.List;
+import java.util.ArrayList;
 import erp.core.exception.ProductNotInBasketException;
 import erp.core.exception.UnsuppliedProductException;
 import erp.core.exception.InsuficientUnitsException;
@@ -24,11 +26,19 @@ public class Basket implements Serializable {
   private Client _client;
   private Company _company;
   private Map<Integer, BasketItem> _items;
+  private SplitStrategy _splitStrategy;
+  private ShippingRate _shippingRate;
+  private List<ExtraService> _extraServices;
+
+
 
   public Basket(Client client, Company company){
     this._client = client;
     this._company = company;
     this._items = new TreeMap<>();
+    this._splitStrategy = new SingleOrderStrategy();
+    this._shippingRate = null;
+    this._extraServices = new ArrayList<>();
   }
 
   public Client getClient(){
@@ -72,6 +82,44 @@ public class Basket implements Serializable {
     return item.update(quantity);
   }
 
+  void setSplitStrategy(SplitStrategy strategy){
+    this._splitStrategy = strategy;
+  }
+
+
+  public SplitStrategy getSplitStrategy(){
+    return this._splitStrategy;
+  }
+
+
+  void setShippingRate(ShippingRate rate){
+    this._shippingRate = rate;
+  }
+
+  void addExtraService(ExtraService service){
+    this._extraServices.add(service);
+  }
+
+  public boolean isThereModality(){
+    if (this._shippingRate == null){
+      return false;
+    }
+    return true;
+  }
+
+
+  private String transportModality(){
+    if (this._shippingRate == null){
+      return "SEM_TRANSPORTE";
+    }
+    String description = this._shippingRate.getModality();
+    for (int i = _extraServices.size() - 1;i >= 0;i--){
+      ExtraService service = this._extraServices.get(i);
+      description += "+" + service.getName();
+    }
+    return description;
+  }
+
 
 
 
@@ -87,8 +135,8 @@ public class Basket implements Serializable {
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append(_client.getEmail()).append(" - ").append(_company.getId()).append(" - ").append("UNICA").append(" - ")
-      .append("SEM_TRANSPORTE").append(" - ").append(Format.money(totalBasketPrice()));
+    sb.append(_client.getEmail()).append(" - ").append(_company.getId()).append(" - ").append(this.getSplitStrategy().getName()).append(" - ")
+      .append(this.transportModality()).append(" - ").append(Format.money(totalBasketPrice()));
 
     for (BasketItem item : _items.values()) {
       sb.append("\n  ").append(item);

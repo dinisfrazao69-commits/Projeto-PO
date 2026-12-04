@@ -11,9 +11,12 @@ class DoAddService extends BasketCommand {
 
   DoAddService(ErpManager manager, Basket basket) {
     super(Label.ADD_SERVICE, manager, basket);
+    addOptionField("service", Prompt.serviceToAdd(), options(_manager.extraServices()));
   }
   
   @Override
   protected final void execute() throws CommandException {
+    String serviceName = optionField("service");
+    _manager.addBasketService(_receiver, serviceName);
   }
 }

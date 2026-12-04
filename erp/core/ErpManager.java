@@ -161,7 +161,42 @@ public class ErpManager {
   public List<String> shippingModalities() {
     return _erp.listShippingRates();
   }
-  
+
+
+  public List<String> extraServices() {
+    return _erp.listExtraServices();
+  }
+
+  public List<String> splitStrategies() {
+    return _erp.listStrategy();
+  }
+
+
+  public void setBasketStrategy(Basket basket, String strategy){
+    _erp.setBasketStrategy(basket, strategy);
+    _modified = true;
+  }
+
+  public void setBasketShippingRate(Basket basket, String rate){
+    _erp.setBasketShippingRate(basket, rate);
+    _modified = true;
+  }
+
+  public void addBasketService(Basket basket, String service){
+    _erp.addBasketService(basket, service);
+    _modified = true;
+  }
+
+
+  public int changeBasketProduct(Basket basket, int productId, int quantity) throws UnsuppliedProductException, InsuficientUnitsException, ProductNotInBasketException{
+    int result = basket.changeProduct(productId, quantity);
+    _modified = true;
+    return result;
+  }
+
+
+
+
   /**
    * Loads the previously serialized application's state as set it as the current Erp
    * application.
