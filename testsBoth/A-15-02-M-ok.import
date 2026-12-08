@@ -1,0 +1,9 @@
+CLIENT:Ahsoka Tano:ahsoka@jedi.org
+CLIENT:Han Solo:han@millenium.falcon.org
+CLIENT:Luke Skywalker:luke@jedi.org
+CLIENT:Obi-Wan Kenobi:obiwan@jedi.org
+COMPANY:Importadora Atlantico
+COMPANY:Importadora Pacifico
+COMPANY:Lightsaber Inc
+RATE:NORMAL:3:3
+RATE:EXPRESSO:8:1

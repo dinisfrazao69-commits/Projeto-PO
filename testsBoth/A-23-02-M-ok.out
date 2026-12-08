@@ -1,0 +1,108 @@
+Menu Principal
+1 - Abrir ficheiro
+2 - Guardar ficheiro
+3 - Ver data
+4 - Avançar data
+5 - Menu de gestão de empresas
+6 - Menu de gestão de produtos
+7 - Menu de gestão de clientes
+8 - Menu de gestão de compras
+0 - Sair
+Escolha uma opção: 8
+Menu de Gestão de Compras
+1 - Efectuar compra
+2 - Mostrar compra
+3 - Mostrar todas as compras
+0 - Sair
+Escolha uma opção: 1
+Introduza o endereço de correio do cliente: luke@jedi.org
+Introduza o número da empresa: 1
+Menu de Cabaz
+1 - Alterar produto no cabaz
+2 - Mostrar cabaz
+3 - Definir estratégia de divisão em encomendas
+4 - Definir modalidade de transporte
+5 - Adicionar serviço adicional
+0 - Sair
+Escolha uma opção: 1
+Introduza o número do produto a alterar: 1
+Introduza a quantidade a alterar: 2
+O cabaz tem agora 2 x produto 1.
+Menu de Cabaz
+1 - Alterar produto no cabaz
+2 - Mostrar cabaz
+3 - Definir estratégia de divisão em encomendas
+4 - Definir modalidade de transporte
+5 - Adicionar serviço adicional
+0 - Sair
+Escolha uma opção: 1
+Introduza o número do produto a alterar: 2
+Introduza a quantidade a alterar: 1
+O cabaz tem agora 1 x produto 2.
+Menu de Cabaz
+1 - Alterar produto no cabaz
+2 - Mostrar cabaz
+3 - Definir estratégia de divisão em encomendas
+4 - Definir modalidade de transporte
+5 - Adicionar serviço adicional
+0 - Sair
+Escolha uma opção: 4
+Introduza a modalidade de transporte: NORMAL
+Menu de Cabaz
+1 - Alterar produto no cabaz
+2 - Mostrar cabaz
+3 - Definir estratégia de divisão em encomendas
+4 - Definir modalidade de transporte
+5 - Adicionar serviço adicional
+6 - Finalizar compra
+0 - Sair
+Escolha uma opção: 6
+1 - luke@jedi.org - 1 - 1 - 230.00 - 3.00 - 233.00
+1 - NORMAL - 7 - 3.00
+  1 - Farinha - 2 - 15.00 - 30.00
+  2 - Telemovel - 1 - 200.00 - 200.00
+Menu de Gestão de Compras
+1 - Efectuar compra
+2 - Mostrar compra
+3 - Mostrar todas as compras
+0 - Sair
+Escolha uma opção: 0
+Menu Principal
+1 - Abrir ficheiro
+2 - Guardar ficheiro
+3 - Ver data
+4 - Avançar data
+5 - Menu de gestão de empresas
+6 - Menu de gestão de produtos
+7 - Menu de gestão de clientes
+8 - Menu de gestão de compras
+0 - Sair
+Escolha uma opção: 8
+Menu de Gestão de Compras
+1 - Efectuar compra
+2 - Mostrar compra
+3 - Mostrar todas as compras
+0 - Sair
+Escolha uma opção: 2
+Introduza o número da compra: 1
+1 - luke@jedi.org - 1 - 1 - 230.00 - 3.00 - 233.00
+1 - NORMAL - 7 - 3.00
+  1 - Farinha - 2 - 15.00 - 30.00
+  2 - Telemovel - 1 - 200.00 - 200.00
+Menu de Gestão de Compras
+1 - Efectuar compra
+2 - Mostrar compra
+3 - Mostrar todas as compras
+0 - Sair
+Escolha uma opção: 0
+Menu Principal
+1 - Abrir ficheiro
+2 - Guardar ficheiro
+3 - Ver data
+4 - Avançar data
+5 - Menu de gestão de empresas
+6 - Menu de gestão de produtos
+7 - Menu de gestão de clientes
+8 - Menu de gestão de compras
+0 - Sair
+Escolha uma opção: 0

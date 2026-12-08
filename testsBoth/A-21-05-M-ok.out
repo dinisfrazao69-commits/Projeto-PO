@@ -1,0 +1,222 @@
+Menu Principal
+1 - Abrir ficheiro
+2 - Guardar ficheiro
+3 - Ver data
+4 - Avançar data
+5 - Menu de gestão de empresas
+6 - Menu de gestão de produtos
+7 - Menu de gestão de clientes
+8 - Menu de gestão de compras
+0 - Sair
+Escolha uma opção: 8
+Menu de Gestão de Compras
+1 - Efectuar compra
+2 - Mostrar compra
+3 - Mostrar todas as compras
+0 - Sair
+Escolha uma opção: 1
+Introduza o endereço de correio do cliente: ahsoka@jedi.org
+Introduza o número da empresa: 1
+Menu de Cabaz
+1 - Alterar produto no cabaz
+2 - Mostrar cabaz
+3 - Definir estratégia de divisão em encomendas
+4 - Definir modalidade de transporte
+5 - Adicionar serviço adicional
+0 - Sair
+Escolha uma opção: 1
+Introduza o número do produto a alterar: 1
+Introduza a quantidade a alterar: 2
+O cabaz tem agora 2 x produto 1.
+Menu de Cabaz
+1 - Alterar produto no cabaz
+2 - Mostrar cabaz
+3 - Definir estratégia de divisão em encomendas
+4 - Definir modalidade de transporte
+5 - Adicionar serviço adicional
+0 - Sair
+Escolha uma opção: 4
+Introduza a modalidade de transporte: NORMAL
+Menu de Cabaz
+1 - Alterar produto no cabaz
+2 - Mostrar cabaz
+3 - Definir estratégia de divisão em encomendas
+4 - Definir modalidade de transporte
+5 - Adicionar serviço adicional
+6 - Finalizar compra
+0 - Sair
+Escolha uma opção: 6
+1 - ahsoka@jedi.org - 1 - 1 - 117.00 - 3.00 - 120.00
+1 - NORMAL - 5 - 3.00
+  1 - Farinha - 2 - 58.50 - 117.00
+Menu de Gestão de Compras
+1 - Efectuar compra
+2 - Mostrar compra
+3 - Mostrar todas as compras
+0 - Sair
+Escolha uma opção: 1
+Introduza o endereço de correio do cliente: han@millenium.falcon.org
+Introduza o número da empresa: 1
+Menu de Cabaz
+1 - Alterar produto no cabaz
+2 - Mostrar cabaz
+3 - Definir estratégia de divisão em encomendas
+4 - Definir modalidade de transporte
+5 - Adicionar serviço adicional
+0 - Sair
+Escolha uma opção: 4
+Introduza a modalidade de transporte: EXPRESSO
+Menu de Cabaz
+1 - Alterar produto no cabaz
+2 - Mostrar cabaz
+3 - Definir estratégia de divisão em encomendas
+4 - Definir modalidade de transporte
+5 - Adicionar serviço adicional
+0 - Sair
+Escolha uma opção: 1
+Introduza o número do produto a alterar: 2
+Introduza a quantidade a alterar: 2
+O cabaz tem agora 2 x produto 2.
+Menu de Cabaz
+1 - Alterar produto no cabaz
+2 - Mostrar cabaz
+3 - Definir estratégia de divisão em encomendas
+4 - Definir modalidade de transporte
+5 - Adicionar serviço adicional
+6 - Finalizar compra
+0 - Sair
+Escolha uma opção: 6
+2 - han@millenium.falcon.org - 1 - 1 - 520.00 - 8.00 - 528.00
+2 - EXPRESSO - 5 - 8.00
+  2 - Telemovel - 2 - 260.00 - 520.00
+Menu de Gestão de Compras
+1 - Efectuar compra
+2 - Mostrar compra
+3 - Mostrar todas as compras
+0 - Sair
+Escolha uma opção: 1
+Introduza o endereço de correio do cliente: luke@jedi.org
+Introduza o número da empresa: 1
+Menu de Cabaz
+1 - Alterar produto no cabaz
+2 - Mostrar cabaz
+3 - Definir estratégia de divisão em encomendas
+4 - Definir modalidade de transporte
+5 - Adicionar serviço adicional
+0 - Sair
+Escolha uma opção: 1
+Introduza o número do produto a alterar: 1
+Introduza a quantidade a alterar: 2
+O cabaz tem agora 2 x produto 1.
+Menu de Cabaz
+1 - Alterar produto no cabaz
+2 - Mostrar cabaz
+3 - Definir estratégia de divisão em encomendas
+4 - Definir modalidade de transporte
+5 - Adicionar serviço adicional
+0 - Sair
+Escolha uma opção: 4
+Introduza a modalidade de transporte: NORMAL
+Menu de Cabaz
+1 - Alterar produto no cabaz
+2 - Mostrar cabaz
+3 - Definir estratégia de divisão em encomendas
+4 - Definir modalidade de transporte
+5 - Adicionar serviço adicional
+6 - Finalizar compra
+0 - Sair
+Escolha uma opção: 6
+3 - luke@jedi.org - 1 - 1 - 117.00 - 3.00 - 120.00
+3 - NORMAL - 5 - 3.00
+  1 - Farinha - 2 - 58.50 - 117.00
+Menu de Gestão de Compras
+1 - Efectuar compra
+2 - Mostrar compra
+3 - Mostrar todas as compras
+0 - Sair
+Escolha uma opção: 1
+Introduza o endereço de correio do cliente: obiwan@jedi.org
+Introduza o número da empresa: 1
+Menu de Cabaz
+1 - Alterar produto no cabaz
+2 - Mostrar cabaz
+3 - Definir estratégia de divisão em encomendas
+4 - Definir modalidade de transporte
+5 - Adicionar serviço adicional
+0 - Sair
+Escolha uma opção: 1
+Introduza o número do produto a alterar: 4
+Introduza a quantidade a alterar: 4
+O cabaz tem agora 4 x produto 4.
+Menu de Cabaz
+1 - Alterar produto no cabaz
+2 - Mostrar cabaz
+3 - Definir estratégia de divisão em encomendas
+4 - Definir modalidade de transporte
+5 - Adicionar serviço adicional
+0 - Sair
+Escolha uma opção: 4
+Introduza a modalidade de transporte: NORMAL
+Menu de Cabaz
+1 - Alterar produto no cabaz
+2 - Mostrar cabaz
+3 - Definir estratégia de divisão em encomendas
+4 - Definir modalidade de transporte
+5 - Adicionar serviço adicional
+6 - Finalizar compra
+0 - Sair
+Escolha uma opção: 6
+4 - obiwan@jedi.org - 1 - 1 - 62.40 - 3.00 - 65.40
+4 - NORMAL - 5 - 3.00
+  4 - Colher de Pau - 4 - 15.60 - 62.40
+Menu de Gestão de Compras
+1 - Efectuar compra
+2 - Mostrar compra
+3 - Mostrar todas as compras
+0 - Sair
+Escolha uma opção: 0
+Menu Principal
+1 - Abrir ficheiro
+2 - Guardar ficheiro
+3 - Ver data
+4 - Avançar data
+5 - Menu de gestão de empresas
+6 - Menu de gestão de produtos
+7 - Menu de gestão de clientes
+8 - Menu de gestão de compras
+0 - Sair
+Escolha uma opção: 5
+Menu de Gestão de Empresas
+1 - Registar empresa
+2 - Mostrar empresa
+3 - Mostrar todas as empresas
+4 - Alterar inventário de um produto
+5 - Mostrar produtos de uma empresa
+6 - Mostrar clientes de uma empresa
+0 - Sair
+Escolha uma opção: 6
+Introduza o número da empresa: 1
+ahsoka@jedi.org - Ahsoka Tano - 120.00
+han@millenium.falcon.org - Han Solo - 528.00
+luke@jedi.org - Luke Skywalker - 120.00
+obiwan@jedi.org - Obi-Wan Kenobi - 65.40
+Menu de Gestão de Empresas
+1 - Registar empresa
+2 - Mostrar empresa
+3 - Mostrar todas as empresas
+4 - Alterar inventário de um produto
+5 - Mostrar produtos de uma empresa
+6 - Mostrar clientes de uma empresa
+0 - Sair
+Escolha uma opção: 0
+Menu Principal
+1 - Abrir ficheiro
+2 - Guardar ficheiro
+3 - Ver data
+4 - Avançar data
+5 - Menu de gestão de empresas
+6 - Menu de gestão de produtos
+7 - Menu de gestão de clientes
+8 - Menu de gestão de compras
+0 - Sair
+Escolha uma opção: 0

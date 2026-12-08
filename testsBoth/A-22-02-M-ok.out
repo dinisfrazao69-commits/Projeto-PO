@@ -1,0 +1,184 @@
+Menu Principal
+1 - Abrir ficheiro
+2 - Guardar ficheiro
+3 - Ver data
+4 - Avançar data
+5 - Menu de gestão de empresas
+6 - Menu de gestão de produtos
+7 - Menu de gestão de clientes
+8 - Menu de gestão de compras
+0 - Sair
+Escolha uma opção: 8
+Menu de Gestão de Compras
+1 - Efectuar compra
+2 - Mostrar compra
+3 - Mostrar todas as compras
+0 - Sair
+Escolha uma opção: 1
+Introduza o endereço de correio do cliente: luke@jedi.org
+Introduza o número da empresa: 1
+Menu de Cabaz
+1 - Alterar produto no cabaz
+2 - Mostrar cabaz
+3 - Definir estratégia de divisão em encomendas
+4 - Definir modalidade de transporte
+5 - Adicionar serviço adicional
+0 - Sair
+Escolha uma opção: 1
+Introduza o número do produto a alterar: 1
+Introduza a quantidade a alterar: 3
+O cabaz tem agora 3 x produto 1.
+Menu de Cabaz
+1 - Alterar produto no cabaz
+2 - Mostrar cabaz
+3 - Definir estratégia de divisão em encomendas
+4 - Definir modalidade de transporte
+5 - Adicionar serviço adicional
+0 - Sair
+Escolha uma opção: 4
+Introduza a modalidade de transporte: NORMAL
+Menu de Cabaz
+1 - Alterar produto no cabaz
+2 - Mostrar cabaz
+3 - Definir estratégia de divisão em encomendas
+4 - Definir modalidade de transporte
+5 - Adicionar serviço adicional
+6 - Finalizar compra
+0 - Sair
+Escolha uma opção: 6
+1 - luke@jedi.org - 1 - 1 - 58.50 - 3.00 - 61.50
+1 - NORMAL - 5 - 3.00
+  1 - Farinha - 3 - 19.50 - 58.50
+Menu de Gestão de Compras
+1 - Efectuar compra
+2 - Mostrar compra
+3 - Mostrar todas as compras
+0 - Sair
+Escolha uma opção: 1
+Introduza o endereço de correio do cliente: luke@jedi.org
+Introduza o número da empresa: 1
+Menu de Cabaz
+1 - Alterar produto no cabaz
+2 - Mostrar cabaz
+3 - Definir estratégia de divisão em encomendas
+4 - Definir modalidade de transporte
+5 - Adicionar serviço adicional
+0 - Sair
+Escolha uma opção: 4
+Introduza a modalidade de transporte: EXPRESSO
+Menu de Cabaz
+1 - Alterar produto no cabaz
+2 - Mostrar cabaz
+3 - Definir estratégia de divisão em encomendas
+4 - Definir modalidade de transporte
+5 - Adicionar serviço adicional
+0 - Sair
+Escolha uma opção: 1
+Introduza o número do produto a alterar: 2
+Introduza a quantidade a alterar: 2
+O cabaz tem agora 2 x produto 2.
+Menu de Cabaz
+1 - Alterar produto no cabaz
+2 - Mostrar cabaz
+3 - Definir estratégia de divisão em encomendas
+4 - Definir modalidade de transporte
+5 - Adicionar serviço adicional
+6 - Finalizar compra
+0 - Sair
+Escolha uma opção: 6
+2 - luke@jedi.org - 1 - 1 - 520.00 - 8.00 - 528.00
+2 - EXPRESSO - 5 - 8.00
+  2 - Telemovel - 2 - 260.00 - 520.00
+Menu de Gestão de Compras
+1 - Efectuar compra
+2 - Mostrar compra
+3 - Mostrar todas as compras
+0 - Sair
+Escolha uma opção: 1
+Introduza o endereço de correio do cliente: luke@jedi.org
+Introduza o número da empresa: 1
+Menu de Cabaz
+1 - Alterar produto no cabaz
+2 - Mostrar cabaz
+3 - Definir estratégia de divisão em encomendas
+4 - Definir modalidade de transporte
+5 - Adicionar serviço adicional
+0 - Sair
+Escolha uma opção: 1
+Introduza o número do produto a alterar: 3
+Introduza a quantidade a alterar: 5
+O cabaz tem agora 5 x produto 3.
+Menu de Cabaz
+1 - Alterar produto no cabaz
+2 - Mostrar cabaz
+3 - Definir estratégia de divisão em encomendas
+4 - Definir modalidade de transporte
+5 - Adicionar serviço adicional
+0 - Sair
+Escolha uma opção: 4
+Introduza a modalidade de transporte: NORMAL
+Menu de Cabaz
+1 - Alterar produto no cabaz
+2 - Mostrar cabaz
+3 - Definir estratégia de divisão em encomendas
+4 - Definir modalidade de transporte
+5 - Adicionar serviço adicional
+6 - Finalizar compra
+0 - Sair
+Escolha uma opção: 6
+3 - luke@jedi.org - 1 - 1 - 292.50 - 3.00 - 295.50
+3 - NORMAL - 8 - 3.00
+  3 - Camisa - 5 - 58.50 - 292.50
+Menu de Gestão de Compras
+1 - Efectuar compra
+2 - Mostrar compra
+3 - Mostrar todas as compras
+0 - Sair
+Escolha uma opção: 0
+Menu Principal
+1 - Abrir ficheiro
+2 - Guardar ficheiro
+3 - Ver data
+4 - Avançar data
+5 - Menu de gestão de empresas
+6 - Menu de gestão de produtos
+7 - Menu de gestão de clientes
+8 - Menu de gestão de compras
+0 - Sair
+Escolha uma opção: 7
+Menu de Gestão de Clientes
+1 - Registar cliente
+2 - Mostrar cliente
+3 - Mostrar todos os clientes
+4 - Mostrar notificações de cliente
+0 - Sair
+Escolha uma opção: 2
+Introduza o endereço de correio do cliente: luke@jedi.org
+luke@jedi.org - Luke Skywalker - 885.00
+Menu de Gestão de Clientes
+1 - Registar cliente
+2 - Mostrar cliente
+3 - Mostrar todos os clientes
+4 - Mostrar notificações de cliente
+0 - Sair
+Escolha uma opção: 2
+Introduza o endereço de correio do cliente: obiwan@jedi.org
+obiwan@jedi.org - Obi-Wan Kenobi - 0.00
+Menu de Gestão de Clientes
+1 - Registar cliente
+2 - Mostrar cliente
+3 - Mostrar todos os clientes
+4 - Mostrar notificações de cliente
+0 - Sair
+Escolha uma opção: 0
+Menu Principal
+1 - Abrir ficheiro
+2 - Guardar ficheiro
+3 - Ver data
+4 - Avançar data
+5 - Menu de gestão de empresas
+6 - Menu de gestão de produtos
+7 - Menu de gestão de clientes
+8 - Menu de gestão de compras
+0 - Sair
+Escolha uma opção: 0
