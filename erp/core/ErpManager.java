@@ -214,7 +214,7 @@ public class ErpManager {
     return purchase;
   }
 
-  public Purchase searchPurchase(int id) {
+  public Purchase searchPurchase(int id) throws UnknownPurchaseException {
     return _erp.searchPurchase(id);
   }
 

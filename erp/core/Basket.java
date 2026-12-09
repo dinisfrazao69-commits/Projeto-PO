@@ -49,7 +49,7 @@ public class Basket implements Serializable {
     return this._company;
   }
 
-  public int changeProduct(int productId, int quantity) throws UnsuppliedProductException, InsuficientUnitsException, ProductNotInBasketException{
+  int changeProduct(int productId, int quantity) throws UnsuppliedProductException, InsuficientUnitsException, ProductNotInBasketException{
     
     SuppliedProduct supplied = this._company.getProduct(productId);
     if (supplied  == null){
@@ -159,10 +159,15 @@ public class Basket implements Serializable {
 
 
   private String transportModality(){
+    
+    String description;
     if (this._shippingRate == null){
-      return "SEM_TRANSPORTE";
+      description = "SEM TRANSPORTE";
     }
-    String description = this._shippingRate.getModality();
+    else{
+      description = this._shippingRate.getModality();
+    }
+
     for (int i = _extraServices.size() - 1;i >= 0;i--){
       ExtraService service = this._extraServices.get(i);
       description += "+" + service.getName();

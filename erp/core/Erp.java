@@ -35,7 +35,7 @@ class Erp implements Serializable {
 
   Erp() {
     this._extraServices.put("EMBRULHO", new ExtraService("EMBRULHO", 2, 1));
-    this._extraServices.put("CARTAO OFERTA", new ExtraService("CARTAO OFERTA", 1, 0));
+    this._extraServices.put("CARTAO_OFERTA", new ExtraService("CARTAO_OFERTA", 1, 0));
     this._splitStrategies.put("UNICA", new SingleOrderStrategy());
     this._splitStrategies.put("PRAZO", new DeliveryTimeStrategy());
   }
@@ -359,9 +359,7 @@ class Erp implements Serializable {
    * @throws InsuficientUnitsException if the company has insufficient stock for a product in the basket
    */
   Purchase preparePurchase(Basket basket) throws UnsuppliedProductException, InsuficientUnitsException {
-    if (!basket.canCheckout()) {
-      throw new IllegalStateException();
-    }
+    
     basket.validateStock();
 
     int id = _nextPurchaseId;
@@ -377,7 +375,6 @@ class Erp implements Serializable {
    *
    * @param basket the basket to finalize
    * @return the completed purchase
-   * @throws IllegalStateException if the basket is empty or has no shipping modality
    * @throws UnsuppliedProductException if the company no longer supplies a product in the basket
    * @throws InsuficientUnitsException if the company has insufficient stock for a product in the basket
    */
@@ -394,7 +391,10 @@ class Erp implements Serializable {
     return purchase;
   }
 
-  Purchase searchPurchase(int id) {
+  Purchase searchPurchase(int id) throws UnknownPurchaseException {
+    if (_purchases.get(id) == null){
+      throw new UnknownPurchaseException(id);
+    }
     return _purchases.get(id);
   }
 
