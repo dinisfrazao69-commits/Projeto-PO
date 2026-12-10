@@ -16,7 +16,4 @@ public class ImportFileException extends Exception {
     super(ERROR_MESSAGE + filename);
   }
   
-  public ImportFileException(String filename, Exception cause) {
-    super(ERROR_MESSAGE + filename, cause);
-  }
 }

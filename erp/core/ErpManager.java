@@ -238,10 +238,14 @@ public class ErpManager {
     Erp loadedState;
 
     try (FileInputStream file = new FileInputStream(filename); ObjectInputStream input = new ObjectInputStream(file)) {
-      Object object = input.readObject();
-      loadedState = (Erp) object;
-    } catch (IOException | ClassNotFoundException | ClassCastException e) {
-      throw new UnavailableFileException(filename);
+      if (!(input.readObject() instanceof Erp state)) { //o instanceof verifica se o erp não é null e tem um objeto Erp antes de trocar os dados
+        throw new UnavailableFileException(filename);
+      }
+      loadedState = state;
+    } catch (IOException | ClassNotFoundException e) {
+      UnavailableFileException failure = new UnavailableFileException(filename);
+      failure.initCause(e); //o "e" é guardado como a cusa do erro
+      throw failure;
     }
     _erp = loadedState;
     _filename = filename;
@@ -263,7 +267,9 @@ public class ErpManager {
         _modified = true;
       }
     } catch (IOException | UnrecognizedEntryException e) {
-      throw new ImportFileException(filename, e);
+      ImportFileException failure = new ImportFileException(filename);
+      failure.initCause(e);
+      throw failure;
     }
   }
 

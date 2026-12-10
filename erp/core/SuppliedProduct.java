@@ -48,11 +48,11 @@ public class SuppliedProduct implements Serializable{
     }
 
     boolean update(int unity, double factor){
-        int quantidade = this._quantity + unity;
-        if (quantidade < 0 || !(factor > 0)){
+        long novaQuantidade = (long) this._quantity + unity;
+        if (novaQuantidade < 0 || novaQuantidade > Integer.MAX_VALUE || !(factor > 0)) {
             return false;
         }
-        this._quantity = quantidade;
+        this._quantity = (int) novaQuantidade;
         this._factor = factor;
         return true;
     }

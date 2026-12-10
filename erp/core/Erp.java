@@ -36,8 +36,12 @@ class Erp implements Serializable {
   Erp() {
     this._extraServices.put("EMBRULHO", new ExtraService("EMBRULHO", 2, 1));
     this._extraServices.put("CARTAO_OFERTA", new ExtraService("CARTAO_OFERTA", 1, 0));
-    this._splitStrategies.put("UNICA", new SingleOrderStrategy());
-    this._splitStrategies.put("PRAZO", new DeliveryTimeStrategy());
+    registerSplitStrategy(new SingleOrderStrategy());
+    registerSplitStrategy(new DeliveryTimeStrategy());
+  }
+
+  private void registerSplitStrategy(SplitStrategy strategy) {
+    _splitStrategies.put(strategy.getName(), strategy);
   }
 
 

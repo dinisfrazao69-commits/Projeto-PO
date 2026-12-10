@@ -2,8 +2,8 @@ package erp.app.exception;
 
 interface Message {
 
-  static String problemOpeningFile(Exception cause) {
-    return "Problema ao abrir ficheiro: " + cause.getMessage();
+  static String problemOpeningFile(String detail) {
+    return "Problema ao abrir ficheiro: " + detail;
   }
   
   static String unknownCompany(int id) {

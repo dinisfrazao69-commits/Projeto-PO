@@ -73,9 +73,15 @@ public class Order implements Serializable {
 
 
     public double totalCost(){
-        double processing = this.linesTotal() > 50 ? 0 : 5;
-        double cost = processing + this.shippingTotal();
-        return cost;
+        long totalCents = 0;
+        for (OrderItem item : this._orderItems.values()) {
+            long unitPriceCents = Math.round(item.getPrice() * 100);
+            totalCents += unitPriceCents * item.getQuantity();
+        }
+        double processing = totalCents > 5_000 ? 0 : 5;
+        return processing + this.shippingTotal();
+        //temos de fazer desta maneira porque o 50,00 pode ser 50,0000001 e considera que é superior a 50 e não aplica a taxa
+        //ou seja comparamos os centimos, se forem 5 000 centimos é os 50 euros certos
     }
 
 

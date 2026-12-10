@@ -56,7 +56,9 @@ class Parser {
       }
     } catch (CompanyRegistrationException | ClientRegistrationException | ProductRegistrationException
              | UnknownCompanyException | UnknownProductException e) {
-      throw new UnrecognizedEntryException("Erro a processar linha: " + line + " Erro = " + e.getMessage());
+      UnrecognizedEntryException failure = new UnrecognizedEntryException("Erro a processar linha: " + line + " Erro = " + e.getMessage());
+      failure.initCause(e);
+      throw failure;
     }
   }
 

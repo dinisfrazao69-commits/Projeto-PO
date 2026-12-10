@@ -15,11 +15,6 @@ public class UnrecognizedEntryException extends Exception {
     _entrySpecification = entrySpecification;
   }
   
-  public UnrecognizedEntryException(String entrySpecification, Exception cause) {
-    super(cause);
-    _entrySpecification = entrySpecification;
-  }
-  
   public String getEntrySpecification() {
     return _entrySpecification;
   }

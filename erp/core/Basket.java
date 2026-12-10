@@ -36,7 +36,7 @@ public class Basket implements Serializable {
     this._client = client;
     this._company = company;
     this._items = new TreeMap<>();
-    this._splitStrategy = new SingleOrderStrategy();
+    this._splitStrategy = defaultSplitStrategy();
     this._shippingRate = null;
     this._extraServices = new ArrayList<>();
   }
@@ -69,15 +69,15 @@ public class Basket implements Serializable {
       return quantity;
     }
 
-    int result = item.getQuantity() + quantity;
+    long result = (long) item.getQuantity() + quantity;
     
-    if (result > supplied.getQuantity() && quantity > 0){
-      throw new InsuficientUnitsException(productId);
-    }
-
-    if (result <= 0){
+    if (result <= 0) {
       _items.remove(productId);
       return 0;
+    }
+
+    if (result > supplied.getQuantity()) {
+      throw new InsuficientUnitsException(productId);
     }
     return item.update(quantity);
   }
@@ -125,7 +125,11 @@ public class Basket implements Serializable {
     _items.clear();
     _shippingRate = null;
     _extraServices.clear();
-    _splitStrategy = new SingleOrderStrategy();
+    _splitStrategy = defaultSplitStrategy();
+  }
+
+  private static SplitStrategy defaultSplitStrategy() {
+    return new SingleOrderStrategy();
   }
 
   void setSplitStrategy(SplitStrategy strategy){
